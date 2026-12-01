@@ -1,10 +1,12 @@
 package com.currencyexchange.util;
 
 import com.currencyexchange.dto.ErrorResponse;
+import com.currencyexchange.filter.MediaType;
 import com.google.gson.Gson;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 
 public final class JsonResponseWriter {
 
@@ -26,6 +28,8 @@ public final class JsonResponseWriter {
     }
 
     private static void write(HttpServletResponse response, int status, Object body) throws IOException {
+        response.setContentType(MediaType.APPLICATION_JSON.getValue());
+        response.setCharacterEncoding(StandardCharsets.UTF_8);
         response.setStatus(status);
         response.getWriter().write(GSON.toJson(body));
     }
