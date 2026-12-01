@@ -33,6 +33,6 @@ dependencies {
 
 gretty {
     httpPort = 8080
-    contextPath = '/api'
+    contextPath = '/'
     servletContainer = 'tomcat11'
 }

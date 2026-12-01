@@ -18,7 +18,13 @@ public final class HikariDataSourceFactory {
             return;
         }
 
-        HikariConfig config = new HikariConfig("/hikari.properties");
+        HikariConfig config = new HikariConfig();
+
+        config.setJdbcUrl(System.getenv("JDBC_URL"));
+        config.setUsername(System.getenv("POSTGRES_USER"));
+        config.setPassword(System.getenv("POSTGRES_PASSWORD"));
+        config.setDriverClassName(System.getenv("POSTGRES_DRIVER_CLASS_NAME"));
+
         dataSource = new HikariDataSource(config);
     }
 
