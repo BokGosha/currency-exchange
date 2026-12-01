@@ -6,6 +6,7 @@ import com.currencyexchange.dto.exchangerate.ExchangeRateRequestDto;
 import com.currencyexchange.dto.exchangerate.ExchangeRateResponseDto;
 import com.currencyexchange.exception.ExchangeRateAlreadyExistsException;
 import com.currencyexchange.exception.ExchangeRateNotFoundException;
+import com.currencyexchange.exception.IdenticalCurrencyPairException;
 import com.currencyexchange.mapper.ExchangeRateMapper;
 import com.currencyexchange.model.Currency;
 import com.currencyexchange.model.ExchangeRate;
@@ -32,9 +33,16 @@ public class ExchangeRateServiceImpl implements ExchangeRateService {
 
     @Override
     public ExchangeRateResponseDto getByCodePair(CurrencyCodePair currencyCodePair) {
+        String baseCurrencyCode = currencyCodePair.baseCurrencyCode();
+        String targetCurrencyCode = currencyCodePair.targetCurrencyCode();
+
+        if (baseCurrencyCode.equals(targetCurrencyCode)) {
+            throw new IdenticalCurrencyPairException("Коды базовой и целевой валюты не могут быть одинаковыми");
+        }
+
         ExchangeRate exchangeRate = exchangeRateDao.findByCodePair(currencyCodePair)
                 .orElseThrow(() -> new ExchangeRateNotFoundException("Обменный курс валют с кодами %s и %s не найден"
-                        .formatted(currencyCodePair.baseCurrencyCode(), currencyCodePair.targetCurrencyCode())));
+                        .formatted(baseCurrencyCode, targetCurrencyCode)));
 
         return exchangeRateMapper.toExchangeRateResponseDto(exchangeRate);
     }
@@ -43,6 +51,10 @@ public class ExchangeRateServiceImpl implements ExchangeRateService {
     public ExchangeRateResponseDto create(ExchangeRateRequestDto newExchangeRate) {
         String baseCurrencyCode = newExchangeRate.currencyCodePair().baseCurrencyCode();
         String targetCurrencyCode = newExchangeRate.currencyCodePair().targetCurrencyCode();
+
+        if (baseCurrencyCode.equals(targetCurrencyCode)) {
+            throw new IdenticalCurrencyPairException("Коды базовой и целевой валюты не могут быть одинаковыми");
+        }
 
         if (existsByCodePair(newExchangeRate.currencyCodePair())) {
             throw new ExchangeRateAlreadyExistsException("Обменный курс валют с кодами %s и %s уже существует"
@@ -63,6 +75,10 @@ public class ExchangeRateServiceImpl implements ExchangeRateService {
     public ExchangeRateResponseDto update(ExchangeRateRequestDto updatedExchangeRate) {
         String baseCurrencyCode = updatedExchangeRate.currencyCodePair().baseCurrencyCode();
         String targetCurrencyCode = updatedExchangeRate.currencyCodePair().targetCurrencyCode();
+
+        if (baseCurrencyCode.equals(targetCurrencyCode)) {
+            throw new IdenticalCurrencyPairException("Коды базовой и целевой валюты не могут быть одинаковыми");
+        }
 
         ExchangeRate exchangeRate = exchangeRateDao.findByCodePair(updatedExchangeRate.currencyCodePair())
                 .orElseThrow(() -> new ExchangeRateNotFoundException("Обменный курс валют с кодами %s и %s не найден"

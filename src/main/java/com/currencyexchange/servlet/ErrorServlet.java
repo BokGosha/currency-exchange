@@ -1,7 +1,6 @@
 package com.currencyexchange.servlet;
 
 import com.currencyexchange.dto.ErrorResponse;
-import com.currencyexchange.exception.ExchangeRateNotFoundException;
 import com.currencyexchange.util.JsonResponseWriter;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.annotation.WebServlet;
@@ -29,7 +28,7 @@ public class ErrorServlet extends HttpServlet {
             case "ExchangeRateAlreadyExistsException", "CurrencyAlreadyExistsException"
                     -> JsonResponseWriter.writeError(response, HttpServletResponse.SC_CONFLICT,
                     new ErrorResponse(throwable.getMessage()));
-            case "IncorrectContentTypeException", "IllegalStateException", "ValidationException" ->
+            case "IncorrectContentTypeException", "IllegalStateException", "ValidationException", "IdenticalCurrencyPairException" ->
                     JsonResponseWriter.writeError(response, HttpServletResponse.SC_BAD_REQUEST,
                             new ErrorResponse(throwable.getMessage()));
             case "DataAccessException" -> JsonResponseWriter.writeError(response,

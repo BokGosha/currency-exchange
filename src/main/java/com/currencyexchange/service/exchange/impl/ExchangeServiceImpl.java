@@ -6,6 +6,7 @@ import com.currencyexchange.dto.exchange.ExchangeRequestDto;
 import com.currencyexchange.dto.exchangerate.ExchangeRateResponseDto;
 import com.currencyexchange.dto.exchange.ExchangeResponseDto;
 import com.currencyexchange.exception.ExchangeRateNotFoundException;
+import com.currencyexchange.exception.IdenticalCurrencyPairException;
 import com.currencyexchange.mapper.ExchangeMapper;
 import com.currencyexchange.model.Currency;
 import com.currencyexchange.model.ExchangeRate;
@@ -43,6 +44,10 @@ public class ExchangeServiceImpl implements ExchangeService {
 
         CurrencyCodePair currencyCodePair = exchangeRequestDto.currencyCodePair();
         BigDecimal amount = new BigDecimal(exchangeRequestDto.amount());
+
+        if (baseCurrencyCode.equals(targetCurrencyCode)) {
+            throw new IdenticalCurrencyPairException("Коды базовой и целевой валюты не могут быть одинаковыми");
+        }
 
         if (exchangeRateService.existsByCodePair(currencyCodePair)) {
             ExchangeRateResponseDto exchangeRate = exchangeRateService.getByCodePair(currencyCodePair);
