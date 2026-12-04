@@ -53,8 +53,6 @@ public class ExchangeRateServlet extends HttpServlet {
 
         String rate = request.getParameter("rate");
 
-        System.out.println(rate);
-
         ExchangeRateRequestDto updatedExchange = new ExchangeRateRequestDto(currencyCodePair, rate);
 
         exchangeRateValidator.validate(updatedExchange);
