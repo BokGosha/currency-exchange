@@ -58,8 +58,9 @@ public class ExchangeServiceImpl implements ExchangeService {
             return exchangeMapper.toExchangeResponseDto(baseCurrency, targetCurrency, rate, amount, convertedAmount);
         }
 
-        if (exchangeRateService.existsByCodePair(currencyCodePair)) {
-            ExchangeRateResponseDto exchangeRate = exchangeRateService.getByCodePair(currencyCodePair);
+        CurrencyCodePair currencyCodePairInverted = new CurrencyCodePair(targetCurrencyCode, baseCurrencyCode);
+        if (exchangeRateService.existsByCodePair(currencyCodePairInverted)) {
+            ExchangeRateResponseDto exchangeRate = exchangeRateService.getByCodePair(currencyCodePairInverted);
 
             BigDecimal rate = BigDecimal.ONE.divide(exchangeRate.rate(), SCALE, ROUNDING_MODE);
             BigDecimal convertedAmount = rate.multiply(amount);
