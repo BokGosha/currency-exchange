@@ -28,6 +28,10 @@ public final class CurrencyValidator extends BaseValidator {
     }
 
     public void validateCode(String code) {
+        if (!code.equals(code.toUpperCase())) {
+            throw new ValidationException("Код валюты %s должен быть в верхнем регистре".formatted(code));
+        }
+
         if (code.length() != CODE_LENGTH) {
             throw new ValidationException("Код валюты %s должен состоять из 3 символов, получено %d"
                     .formatted(code, code.length()));
