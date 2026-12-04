@@ -53,7 +53,7 @@ public class ExchangeServiceImpl implements ExchangeService {
             ExchangeRateResponseDto exchangeRate = exchangeRateService.getByCodePair(currencyCodePair);
 
             BigDecimal rate = exchangeRate.rate();
-            BigDecimal convertedAmount = rate.multiply(amount);
+            BigDecimal convertedAmount = rate.multiply(amount).setScale(2, ROUNDING_MODE);
 
             return exchangeMapper.toExchangeResponseDto(baseCurrency, targetCurrency, rate, amount, convertedAmount);
         }
@@ -63,7 +63,7 @@ public class ExchangeServiceImpl implements ExchangeService {
             ExchangeRateResponseDto exchangeRate = exchangeRateService.getByCodePair(currencyCodePairInverted);
 
             BigDecimal rate = BigDecimal.ONE.divide(exchangeRate.rate(), SCALE, ROUNDING_MODE);
-            BigDecimal convertedAmount = rate.multiply(amount);
+            BigDecimal convertedAmount = rate.multiply(amount).setScale(2, ROUNDING_MODE);
 
             return exchangeMapper.toExchangeResponseDto(baseCurrency, targetCurrency, rate, amount, convertedAmount);
         }
@@ -80,7 +80,7 @@ public class ExchangeServiceImpl implements ExchangeService {
 
             BigDecimal rate = exchangeRateTarget.rate()
                     .divide(exchangeRateBase.rate(), SCALE, ROUNDING_MODE);
-            BigDecimal convertedAmount = rate.multiply(amount);
+            BigDecimal convertedAmount = rate.multiply(amount).setScale(2, ROUNDING_MODE);
 
             return exchangeMapper.toExchangeResponseDto(baseCurrency, targetCurrency, rate, amount, convertedAmount);
         }
