@@ -22,7 +22,7 @@ services:
     environment:
         - JDBC_URL=jdbc:postgresql://currency-exchange-db:5432/currency_exchange
     ports:
-      - "80:8080"
+      - "8080:8080"
     depends_on:
       currency-exchange-db:
         condition: service_healthy

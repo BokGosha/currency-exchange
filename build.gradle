@@ -33,6 +33,6 @@ dependencies {
 
 gretty {
     httpPort = 8080
-    contextPath = '/'
+    contextPath = '/currency-exchange'
     servletContainer = 'tomcat11'
 }

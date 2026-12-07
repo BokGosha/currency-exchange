@@ -11,4 +11,4 @@ FROM tomcat:11.0-jre21-temurin
 
 COPY --from=build \
     /app/build/libs/*.war \
-    /usr/local/tomcat/webapps/ROOT.war
+    /usr/local/tomcat/webapps/currency-exchange.war
